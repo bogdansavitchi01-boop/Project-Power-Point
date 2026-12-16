@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un loc simplu pentru toate prezentările tale PowerPoint.">
+  <title>Slideuri — proiectele mele</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/@meshesha/pptxjs/dist/pptxjs.umd.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">S</span><span>slideuri<span class="brand-dot">.</span></span></a>
+    <div class="top-note"><span class="status-dot"></span> Biblioteca ta personală</div>
+    <button class="add-button" id="add-button" type="button"><span>＋</span> Adaugă prezentări</button>
+    <input id="file-input" type="file" accept=".ppt,.pptx,.pps,.ppsx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation" multiple hidden>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <div class="intro-copy"><div class="eyebrow">SPAȚIUL TĂU DE LUCRU</div><h1>Ideile tale,<br><span>într-un singur loc.</span></h1><p>Toate prezentările PowerPoint, pregătite să le deschizi când ai nevoie.</p></div>
+      <div class="intro-art" aria-hidden="true"><div class="art-back"></div><div class="art-page"><span class="art-small"></span><span class="art-title"></span><span class="art-title short"></span><span class="art-block"></span><span class="art-lines"></span></div><span class="art-star">✳</span><span class="art-orbit">✦</span></div>
+      <div class="intro-count"><strong id="project-count">1</strong><span>PREZENTARE<br>ÎN BIBLIOTECĂ</span></div>
+    </section>
+    <section class="library" aria-labelledby="library-title">
+      <div class="section-head"><div><div class="eyebrow">BIBLIOTECA MEA</div><h2 id="library-title">Proiecte <span>PowerPoint</span></h2></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.3 4.3"></path></svg><input id="search-input" type="search" placeholder="Caută un proiect" aria-label="Caută un proiect"></label></div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span>⌕</span><strong>Nu am găsit proiectul</strong><p>Încearcă alt cuvânt sau adaugă o prezentare nouă.</p></div>
+      <div class="tip"><span class="tip-icon">i</span><p>Adaugă prezentări de pe calculator. Fișierele selectate rămân pe dispozitivul tău și nu sunt încărcate pe internet.</p></div>
+    </section>
+  </main>
+  <footer><span class="footer-brand">slideuri<span class="brand-dot">.</span></span><span>PREZENTĂRILE TALE, MEREU LA ÎNDEMÂNĂ</span><span>POWERPOINT · PPTX</span></footer>
+  <dialog class="viewer-dialog" id="viewer-dialog">
+    <div class="viewer-top"><div><span class="eyebrow">PREZENTARE</span><h2 id="viewer-title">Se deschide…</h2></div><button class="viewer-close" id="viewer-close" aria-label="Închide prezentarea">×</button></div>
+    <div class="viewer-message" id="viewer-message" role="status">Se pregătește prezentarea…</div>
+    <div id="slide-viewer" class="slide-viewer"></div>
+    <div class="viewer-bottom"><button id="previous-slide" type="button">← Înapoi</button><span id="slide-count">Prezentare PowerPoint</span><button id="next-slide" type="button">Înainte →</button></div>
+  </dialog>
+</body>
+</html>
